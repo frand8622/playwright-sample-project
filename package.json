@@ -1,0 +1,43 @@
+{
+  "name": "typescript-playwright-demo",
+  "version": "1.0.0",
+  "description": "TypeScript + Playwright Hello World project for Jenkins CI/CD",
+  "main": "dist/index.js",
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "test": "playwright test",
+    "test:ci": "playwright test --reporter=junit,html",
+    "lint": "eslint . --ext .ts",
+    "type-check": "tsc --noEmit",
+    "install-playwright": "playwright install --with-deps chromium",
+    "prepare": "npm run install-playwright"
+  },
+  "keywords": [
+    "typescript",
+    "playwright",
+    "jenkins",
+    "ci-cd"
+  ],
+  "author": "Frand",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.1",
+    "@typescript-eslint/parser": "^6.13.1",
+    "eslint": "^8.54.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.3.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/frand8622/playwright-sample-project.git"
+  }
+}
